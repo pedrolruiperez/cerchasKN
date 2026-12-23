@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Comprobación de nudos de celosias planas con perfiles tubulares huecos</title>
+
+  <!-- Bootstrap 5 CSS (CDN)   -->
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!--
+  <link rel="stylesheet" href="https://bootswatch.com/5/cosmo/bootstrap.min.css">
+  In <head>, add Bootstrap Icons once -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="./css/styles.css">
+
+
+</head>
+
+<body>
+  <nav class="navbar navbar-light bg-light">
+    <a class="navbar-brand" href="#"> COMPROBACIÓN DE NUDOS EN K o N (Celosias planas de perfiles tubulares) </a>
+    <div>
+      <!-- Trigger button for Recomendaciones -->
+      <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal"
+        data-bs-target="#recomendacionesModal">
+        RECOMENDACIONES
+      </button>
+      <!-- Trigger button for Variables Auxiliares -->
+      <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal"
+        data-bs-target="#variablesAuxiliaresModal">
+        VARIABLES AUXILIARES
+      </button>
+      <!-- Trigger button for Consideraciones-->
+      <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal"
+        data-bs-target="#consideracionesModal">
+        CONSIDERACIONES
+      </button>
+    </div>
+  </nav>
+
+
+  <div class="container-fluid">
+    <div class="row g-0">
+      <!-- Left panel (form) -->
+      <aside class="col-12 ">
+        <form id="configForm" class="table-form mt-2" novalidate>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle table-nonfluid">
+              <thead class="table-light">
+                <tr>
+                  <th>Elemento</th>
+                  <th>Tipo de acero</th>
+                  <th>Tipo de perfil</th>
+                  <th>Dimensiones</th>
+                  <th>Ángulo θ (°)</th>
+                  <th>Ángulo φ (°)</th>
+                  <th>h/Ø </th>
+                  <th>b/Ø </th>
+                  <th>t</th>
+                  <th>A</th>
+                  <th>S<sub>0</sub></th>
+                  <th class="text-end" style="max-width: 70px;">N<sub>Ed</sub> (kN)</th>
+                  <th class="text-end" style="max-width: 70px;">M<sub>Ed</sub> (kN·m)</th>
+                  <th class="text-end" style="max-width: 70px;">V<sub>Ed</sub> (kN)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Diagonal 1 -->
+                <tr>
+                  <th scope="row">Diagonal 1</th>
+                  <td>
+                    <select class="form-select" id="d1_acero" name="d1_acero" required>
+                      <option value="S235">S 235</option>
+                      <option value="S275" selected>S 275</option>
+                      <option value="S355">S 355</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="form-select" id="d1_perfil" name="d1_perfil" required>
+                      <option value="RHS">RHS</option>
+                      <option value="SHS">SHS</option>
+                      <option value="CHS" selected>CHS</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="form-select" id="d1_dim" name="d1_dim" data-dynamic-list="dimensiones_d1" required>
+                      <option value="" selected disabled>— Dependiente —</option>
+                    </select>
+                  </td>
+                  <td> <input type="number" class="form-control" id="d1_q" name="d1_q" min="30" max="90" step="any"
+                      value="45" required> </td>
+                  <td class="radio-td">
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="d1_j" id="d1_j0" value="0" checked>
+                      <label class="form-check-label" for="d1_j0">0°</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="d1_j" id="d1_j90" value="90">
+                      <label class="form-check-label" for="d1_j90">90°</label>
+                    </div>
+                  </td>
+                  <td id="h_d1"></td>
+                  <td id="b_d1"></td>
+                  <td id="t_d1"></td>
+                  <td id="A_d1"></td>
+                  <td id="S_d1"></td>
+                  <td><input type="number" class="form-control" id="d1_ned" name="d1_ned" value="50" step="any"></td>
+                  <td><input type="number" class="form-control" id="d1_med" name="d1_med" value="1" step="any"></td>
+                  <td><input type="number" class="form-control" id="d1_ved" name="d1_ved" value="1" step="any"></td>
+                </tr>
+
+                <!-- Diagonal 2 -->
+                <tr>
+                  <th scope="row">Diagonal 2</th>
+                  <td>
+                    <select class="form-select" id="d2_acero" name="d2_acero" required>
+                      <option value="S235">S 235</option>
+                      <option value="S275" selected>S 275</option>
+                      <option value="S355">S 355</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="form-select" id="d2_perfil" name="d2_perfil" required>
+                      <option value="RHS">RHS</option>
+                      <option value="SHS" selected>SHS</option>
+                      <option value="CHS">CHS</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="form-select" id="d2_dim" name="d2_dim" data-dynamic-list="dimensiones_d2" required>
+                      <option value="" selected disabled>— Dependiente —</option>
+                    </select>
+                  </td>
+                  <td><input type="number" class="form-control" id="d2_q" name="d2_q" min="30" max="90" step="any"
+                      value="45"></td>
+                  <td class="radio-td">
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="d2_j" id="d2_j0" value="0" checked>
+                      <label class="form-check-label" for="d2_j0">0°</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="d2_j" id="d2_j90" value="90">
+                      <label class="form-check-label" for="d2_j90">90°</label>
+                    </div>
+                  </td>
+                  <td id="h_d2"></td>
+                  <td id="b_d2"></td>
+                  <td id="t_d2"></td>
+                  <td id="A_d2"></td>
+                  <td id="S_d2"></td>
+                  <td><input type="number" class="form-control" id="d2_ned" name="d2_ned" value="-80" step="any"></td>
+                  <td><input type="number" class="form-control" id="d2_med" name="d2_med" value="-2" step="any"></td>
+                  <td><input type="number" class="form-control" id="d2_ved" name="d2_ved" value="-2" step="any"></td>
+                </tr>
+
+                <!-- Cordón -->
+                <tr>
+                  <th scope="row">Cordón</th>
+                  <td>
+                    <select class="form-select" id="c_acero" name="c_acero" required>
+                      <option value="S235">S 235</option>
+                      <option value="S275" selected>S 275</option>
+                      <option value="S355">S 355</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="form-select" id="c_perfil" name="c_perfil" required>
+                      <option value="RHS">RHS</option>
+                      <option value="SHS" selected>SHS</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="form-select" id="c_dim" name="c_dim" data-dynamic-list="dimensiones_c" required>
+                      <option value="" selected disabled>— Dependiente —</option>
+                    </select>
+                  </td>
+                  <td>
+                  </td>
+                  <td class="radio-td">
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="c_j" id="c_j0" value="0" checked>
+                      <label class="form-check-label" for="c_j0">0°</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="c_j" id="c_j90" value="90">
+                      <label class="form-check-label" for="c_j90">90°</label>
+                    </div>
+                  </td>
+                  <td id="h_c"></td>
+                  <td id="b_c"></td>
+                  <td id="t_c"></td>
+                  <td id="A_c"></td>
+                  <td id="S_c"></td>
+                  <td><input type="number" class="form-control" id="c_ned" name="c_ned" value="-200" step="any"></td>
+                  <td><input type="number" class="form-control" id="c_med" name="c_med" value="3" step="any"></td>
+                  <td><input type="number" class="form-control" id="c_ved" name="c_ved" value="3" step="any"></td>
+                </tr>
+              </tbody>
+            </table>
+            <!--<i class="bi bi-square"></i><i class="bi bi-file"></i><i class="bi bi-circle"></i>-->
+          </div>
+          <div class="d-flex gap-3 flex-wrap mb-3 ml-1">
+            <div class="d-flex align-items-center" style="width: 130px;">
+              <label for="coef_m5" class="form-label mb-0 me-2">γ<sub>M5</sub></label>
+              <input type="number" class="form-control" id="coef_m5" name="coef_m5" value="1" style="width: 100px;"
+                step="0.01">
+            </div>
+            <div class="d-flex align-items-center" style="width: 130px;">
+              <label for="g" class="form-label mb-0 me-2">g</label>
+              <input type="number" class="form-control" id="g" name="g" value="5.00" style="width: 100px;" step="any">
+            </div>
+            <div class="d-inline-flex align-items-center" id="d1_solapa_d2_block" style="display: none !important;">
+              <select class="form-select" id="d_solapa" name="d_solapa" style="width: 290px;" required>
+                <option value="d1_solapa_d2" selected>Diagonal 1 solapa a diagonal 2</option>
+                <option value="d2_solapa_d1">Diagonal 2 solapa a diagonal 1</option>
+              </select>
+              <!-- &nbsp; -->
+              <label for="zona_oculta" class="form-label mb-0 me-2">Zona oculta de la diagonal solapada SOLDADA</label>
+              <input type="checkbox" class="form-check-input" id="zona_oculta" name="zona_oculta" checked>
+            </div>
+          </div>
+
+        </form>
+      </aside>
+
+
+      <div id="canvasWindow" class="floating-window">
+        <div class="resize-handle" aria-hidden="true"></div>
+        <div class="card border-0 rounded-4">
+          <div class="card-header bg-body-tertiary d-flex align-items-center justify-content-between window-titlebar">
+            <div class="fw-semibold">Dibujo del nudo</div>
+            <div class="d-flex gap-2">
+              <button id="minBtn" type="button" class="btn btn-outline-secondary btn-sm btn-icon" aria-label="Minimize">
+                &minus;
+              </button>
+              <!-- <button id="closeBtn" type="button" class="btn btn-outline-secondary btn-sm btn-icon" aria-label="Close">
+                &times;
+              </button> -->
+            </div>
+          </div>
+          <div class="card-body">
+            <canvas id="myCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+      <!-- Down panels (cards) -->
+      <main class="col-12">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+          <div class="col col-12 col-xs-12 col-xl-6 col-md-12 col-sm-12 col-lg-12">
+            <div id="card_1" class="card h-100 shadow-sm">
+              <div class="card-header">
+                <h5 class="card-title"> <b> COMPROBACIONES GEOMETRICAS </b></h5>
+              </div>
+              <div class="card-body">
+                <p class="card-text" id="out_1">—</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col col-12 col-xs-12 col-xl-6 col-md-12 col-sm-12 col-lg-12">
+            <div id="card_2" class="card h-100 shadow-sm">
+              <div class="card-header">
+                <h5 class="card-title"><b> RESISTENCIAS DE CALCULO </b></h5>
+              </div>
+              <div class="card-body">
+                <p class="card-text" id="out_2">—</p>
+
+                <div class="equation" id="eq-holgura1">
+                  <div> &nbsp&nbsp <b>· Rotura de la cara del cordón: </b> </div>
+                  <div class="d-inline-flex ">
+                    <div> $$ {N_{i,Rd} = \frac{8.9\,k_n f_{y0} t_0^2 \sqrt{\gamma}}{\sin \Theta_i} \cdot \left(
+                      \frac{b_1 + b_2 + h_1 + h_2}{4 b_0} \right) \frac{1}{\gamma_{M5}}} \to $$</div>
+                    <div class="eq-aux" id="eq-holgura1-aux"></div>
+                  </div>
+                </div>
+
+                <div class="equation" id="eq-holgura2">
+                  <div> &nbsp&nbsp <b>· Rotura del cordón por cortante: </b></div>
+                  <div class="d-inline-flex ">
+                    <div> $$ {N_{i,Rd} = \frac{f_{y0} A_{V} }{\sqrt{3} \sin \Theta_i} \cdot \frac{1}{\gamma_{M5}}} \to
+                      $$</div>
+                    <div class="eq-aux" id="eq-holgura2-aux"></div>
+                  </div>
+                </div>
+
+                <div class="equation" id="eq-holgura3">
+                  <div class="d-inline-flex ">
+                    <div> $$ {N_{0, Rd} = \left[ \left( A_{0}-A_{V} \right)f_{y0}+A_{V}f_{y0}\sqrt{1-\left(
+                      \frac{V_{Ed}}{V_{pl,Rd}}\right)^{2}} \right] \cdot \frac{1}{\gamma_{M5}}} \to $$</div>
+                    <div class="eq-aux" id="eq-holgura3-aux"></div>
+                  </div>
+                </div>
+
+                <div class="equation" id="eq-holgura4">
+                  <div> &nbsp&nbsp <b>· Rotura del elemento de arriostramiento: </b></div>
+                  <div class="d-inline-flex ">
+                    <div> $$ {N_{i, Rd} = f_{yi}t_{i}\left( 2h_{i}-4t_{i}+b_{i}+b_{eff} \right)\cdot
+                      \frac{1}{\gamma_{M5}}} \to $$</div>
+                    <div class="eq-aux" id="eq-holgura4-aux"></div>
+                  </div>
+                </div>
+
+                <div class="equation" id="eq-holgura5">
+                  <div> &nbsp&nbsp <b>· Fallo por punzonamiento: </b> (se comprueba por ser β ≤ 1 - 1/γ) </div>
+                  <div class="d-inline-flex ">
+                    <div> $$ {N_{i, Rd} = \frac{f_{y0}t_{0}}{\sqrt{3}sen\Theta_i}\cdot \left(
+                      \frac{2h_{i}}{sen\Theta_i}+b_{i}+b_{ep} \right)\cdot \frac{1}{\gamma_{M5}}} \to $$</div>
+                    <div class="eq-aux" id="eq-holgura5-aux"></div>
+                  </div>
+                </div>
+
+                <div class="equation" id="eq-solape1">
+                  <div class="d-inline-flex ">
+                    <div> $$ {N_{i, Rd} = f_{yi}t_{i}\left( b_{eff}+b_{e,ov}+2h_{i}\frac{\lambda_{ov}}{50}-4t_{i}
+                      \right)\frac{1}{\gamma_{M5}}} \to $$</div>
+                    <div class="eq-aux" id="eq-solape1-aux"></div>
+                  </div>
+                </div>
+
+                <div class="equation" id="eq-solape2">
+                  <div class="d-inline-flex ">
+                    <div> $$ {N_{i, Rd} = f_{yi}t_{i}\left( b_{eff}+b_{e,ov}+2h_{i}-4t_{i} \right)\frac{1}{\gamma_{M5}}}
+                      \to $$</div>
+                    <div class="eq-aux" id="eq-solape2-aux"></div>
+                  </div>
+                </div>
+
+                <div class="equation" id="eq-solape3">
+                  <div class="d-inline-flex ">
+                    <div> $$ {N_{i, Rd} = f_{yi}t_{i}\left( b_{i}+b_{e,ov}+2h_{i}-4t_{i} \right)\frac{1}{\gamma_{M5}}}
+                      \to $$</div>
+                    <div class="eq-aux" id="eq-solape3-aux"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- Modal -->
+          <div class="modal fade" id="recomendacionesModal" tabindex="-1" aria-labelledby="recomendacionesLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered ">
+              <div class="modal-content shadow-sm">
+
+                <div class="modal-header bg-light">
+                  <h5 class="modal-title" id="recomendacionesLabel">RECOMENDACIONES</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                  <p class="card-text" id="out_3">—</p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal -->
+          <div class="modal fade" id="variablesAuxiliaresModal" tabindex="-1" aria-labelledby="variablesAuxiliaresLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered ">
+              <div class="modal-content shadow-sm">
+
+                <div class="modal-header bg-light">
+                  <h5 class="modal-title" id="variablesAuxiliaresLabel">VARIABLES AUXILIARES</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                  <p class="card-text" id="out_4">—</p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal -->
+          <div class="modal fade" id="consideracionesModal" tabindex="-1" aria-labelledby="consideracionesLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+              <div class="modal-content shadow-sm">
+
+                <div class="modal-header bg-light">
+                  <h5 class="modal-title" id="consideracionesLabel">CONSIDERACIONES</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                  <div class="card-text" id="out_5"> <!-- Cambio IA: <p  por <div -->
+                    <div><b>COMPROBACION DE NUDOS EN K o N DE ESTRUCTURAS DE PERFILES TUBULARES </b> </div>
+                    <hr>
+                    <div style="text-align: justify;">En lo que sigue, se explican los criterios básicos de la hoja
+                      EXCEL elaborada para el cálculo de uniones planas de perfiles tubulares cuadrados, rectangulares y
+                      circulares con uniones en K o en N. </div>
+
+                    <div style="text-align: center;"> <img src="imagenes/Figura 1.jpg" width=90%> </div>
+
+                    <div style="text-align: justify;"> Se aplican las fórmulas del Anejo 26. Uniones, del Código
+                      Estructural (CE), y se han tenido en cuenta el Eurocódigo 3. Parte 1-8. Uniones y la “Guía de
+                      diseño 3 para Nudos de perfiles tubulares rectangulares (RHS) bajo cargas predominantemente
+                      estáticas”, del CIDECT. </div>
+                    <div style="text-align: justify;"> En el CE, se utilizan las abreviaturas PTR, para los perfiles
+                      tubulares rectangulares (que incluyen los cuadrados), y PTC para los perfiles tubulares
+                      circulares. Se ha preferido mantener las abreviaturas inglesas SHS, RHS y CHS (tubos cuadrados,
+                      rectangulares y circulares), porque algunas fórmulas distinguen entre cuadrados y rectangulares.
+                    </div>
+                    <div style="text-align: justify;"> Para que las fórmulas sean aplicables, se deben cumplir una serie
+                      de condiciones geométricas, que se incluyen en las Tabla A26.7.8 y A26.7.9 del CE: </div>
+                    <div style="text-align: justify;"> La primera se aplica a cordones RHS, con arriostramientos
+                      (diagonales y montantes, también llamadas barras de relleno), RHS o CHS:</div>
+                    <br />
+                    <div style="text-align: center;"> <img src="imagenes/Tabla A26.7.8.jpg" width=75%> </div>
+
+                    <br /> <br />
+                    <div style="text-align: justify;"> Si los cordones son SHS y las barras de arriostramiento son SHS o
+                      CHS, deben de cumplirse, además, las condiciones de la segunda tabla: </div>
+                    <br />
+                    <div style="text-align: center;"> <img src="imagenes/Tabla A26.7.9.jpg" width=75%> </div>
+                    <br /> <br />
+                    <div>Las uniones en K y N pueden ser “con holgura”, o “con solape”, y se representan en la figura 2:
+                    </div>
+                    <br />
+
+                    <div style="text-align: center;"> <img src="imagenes/Figura 2.jpg" width=60%> </div>
+                    <br /> <br />
+
+                    <div style="text-align: justify;"> En estas uniones se contempla la posibilidad de que la
+                      intersección de las barras de arriostramiento (o relleno) no se produzca en la directriz del
+                      cordón.  En tal caso, se puede despreciar el momento resultante en la unión debido a la
+                      excentricidad "e", solo cuando se cumplan las condiciones de la figura 2. En caso contrario, hay
+                      que tener en cuenta dicho momento (véase la "Guía de Diseño para nudos de perfiles tubulares
+                      rectangulares (RHS) bajo cargas predominantemente estáticas" del CIDECT).</div>
+                    <br />
+
+                    <div style="text-align: center;"><img src="imagenes/Figura 3.jpg" width=35%> </div>
+                    <br /> <br /> <br /> <br />
+
+                    <div><b>CORTANTE DE CÁLCULO EN EL CORDÓN </b> </div>
+                    <hr>
+                    <div style="text-align: justify;"> En uniones con holgura, con barras de arriostramiento no cargadas
+                      directamente, el modelo de cálculo de la estructura en los nudos suele ser como se representa en
+                      la figura A, con las diagonales articuladas en el nudo y el cordón continuo. Los esfuerzos en las
+                      barras que concurren en el nudo son los que aparecen en esa figura, en la que se han omitido los
+                      momentos y axiles en el cordón, irrelevantes para el cálculo del cortante a considerar en el
+                      cálculo del cordón. Por equilibrio del nudo, se tiene que cumplir:</div>
+                    <div align="center"> ${V_{01d} + N_{1d}sen\Theta_1 + V_{02d} + N_{2d}sen\Theta_2 = 0}$ </div>
+                    <br />
+                    <div> donde ${ N_{1d}sen\Theta_1 } $ y ${ N_{2d}sen\Theta_2 }$ son las componentes verticales de los
+                      axiles en las diagonales</div>
+                    <br /><br />
+                    <div style="text-align: center;"> <img src="imagenes/Figura A.jpg" width=35%> </div>
+                    <br /><br />
+
+                    <div style="text-align: justify;">Se dibuja a continuación el nudo en la figura B, representando la
+                      holgura, y las fuerzas actuantes (se ha aumentado la holgura, para una mejor comprensión). </div>
+
+                    <div style="text-align: center;"> <img src="imagenes/Figura B.jpg" width=35%> </div>
+
+                    <div> El cortante ${V_{0d} }$ para la comprobación del nudo será el máximo, en valor absoluto, de:
+                    </div>
+                    <br />
+                    <div align="center"> ${V_{01d} + N_{1d}sen\Theta_1}$ y ${V_{02d} + N_{2d}sen\Theta_2}$ </div>
+                    <br /> <br /> <br /> <br />
+
+                    <div> <b> LISTA DE SÍMBOLOS: </b> </div>
+                    <img src="imagenes/Simbolos.jpg" width=100%>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+
+  <!-- Bootstrap JS (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <script src="scripts/perfiles.js"> </script>
+  <script src="scripts/main.js"> </script>
+  <script defer src="scripts/dibujo.js"> </script>
+
+
+  <script>
+    function populateDimensiones(dim, opts) {
+      document.querySelectorAll('select[data-dynamic-list="' + dim + '"]').forEach(sel => {
+        // Limpia excepto el placeholder
+        sel.length = 1;
+        opts.forEach(opt => {
+          const o = document.createElement('option');
+          o.value = opt.perfil;
+          o.label = opt.perfil;
+          o.textContent = opt.perfil;                  // Cambio IA: o.textContent = opt;
+          sel.appendChild(o);
+        });
+        sel.value = opts[36].perfil;
+      });
+    }
+
+    function pretty_print(name_id, t, h, b, A, So) {
+      document.getElementById("h_" + name_id).innerHTML = h
+      document.getElementById("b_" + name_id).innerHTML = b
+      document.getElementById("A_" + name_id).innerHTML = A
+      document.getElementById("t_" + name_id).innerHTML = t
+      document.getElementById("S_" + name_id).innerHTML = So
+    }
+
+
+
+
+    // Basic client-side validation and output demo
+    (function () {
+      populateDimensiones("dimensiones_d1", perfiles[document.getElementById("d1_perfil").value]);
+      document.getElementById("d1_perfil").addEventListener("input", function (e) {
+        const val = e.target.value;
+        populateDimensiones("dimensiones_d1", perfiles[e.target.value]);
+      })
+      populateDimensiones("dimensiones_d2", perfiles[document.getElementById("d2_perfil").value]);
+      document.getElementById("d2_perfil").addEventListener("input", function (e) {
+        const val = e.target.value;
+        populateDimensiones("dimensiones_d2", perfiles[e.target.value]);
+      })
+      populateDimensiones("dimensiones_c", perfiles[document.getElementById("c_perfil").value]);
+      document.getElementById("c_perfil").addEventListener("input", function (e) {
+        const val = e.target.value;
+        populateDimensiones("dimensiones_c", perfiles[e.target.value]);
+      })
+      const form = document.getElementById('configForm');
+
+      form.addEventListener('input', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          e.stopPropagation();
+          form.classList.add('was-validated');
+          return;
+        }
+        form.classList.remove('was-validated');
+        const data = new FormData(form);
+        callBackGForm(data);
+      });
+
+      callBackGForm(new FormData(form));
+
+    })();
+
+
+
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      startup: {
+        pageReady: () => {
+          // run the default pageReady (which includes typesetting),
+          // then reveal the page
+          return MathJax.startup.defaultPageReady().then(() => {
+            document.body.classList.add("equations-ready");
+          });
+        }   // acaba script sonsoles
+      }
+    };
+
+  </script>
+
+
+  <!-- After Bootstrap’s JS bundle, initialize popovers once on the page -->
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[data-bs-toggle="popover"]')
+        .forEach(el => new bootstrap.Popover(el));
+      cargarEstadoFormulario();
+      const form = document.getElementById('configForm');
+      const data = new FormData(form);
+      callBackGForm(data);
+    });
+
+
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+
+  <script>
+    // Función para guardar el estado del formulario
+    function guardarEstadoFormulario() {
+      const form = document.getElementById('configForm');
+      const formData = {};
+
+      // Guardar selects
+      formData.d1_acero = form.d1_acero.value;
+      formData.d1_perfil = form.d1_perfil.value;
+      formData.d1_dim = form.d1_dim.value;
+      formData.d2_acero = form.d2_acero.value;
+      formData.d2_perfil = form.d2_perfil.value;
+      formData.d2_dim = form.d2_dim.value;
+      formData.c_acero = form.c_acero.value;
+      formData.c_perfil = form.c_perfil.value;
+      formData.c_dim = form.c_dim.value;
+      formData.d_solapa = form.d_solapa.value;
+
+      // Guardar inputs de texto/número
+      formData.d1_q = form.d1_q.value;
+      formData.d2_q = form.d2_q.value;
+      formData.d1_ned = form.d1_ned.value;
+      formData.d1_med = form.d1_med.value;
+      formData.d1_ved = form.d1_ved.value;
+      formData.d2_ned = form.d2_ned.value;
+      formData.d2_med = form.d2_med.value;
+      formData.d2_ved = form.d2_ved.value;
+      formData.c_ned = form.c_ned.value;
+      formData.c_med = form.c_med.value;
+      formData.c_ved = form.c_ved.value;
+      formData.coef_m5 = form.coef_m5.value;
+      formData.g = form.g.value;
+
+      // Guardar radios
+      formData.d1_j = form.d1_j.value;
+      formData.d2_j = form.d2_j.value;
+      formData.c_j = form.c_j.value;
+
+      // Guardar checkbox
+      formData.zona_oculta = form.zona_oculta.checked;
+
+      // Guardar en localStorage
+      localStorage.setItem('configFormState', JSON.stringify(formData));
+    }
+
+
+
+    // Escuchar el evento beforeunload para guardar antes de salir
+    window.addEventListener('beforeunload', guardarEstadoFormulario);
+  </script>
+
+  <script>
+    // Función para cargar el estado del formulario
+    function cargarEstadoFormulario() {
+      const savedData = localStorage.getItem('configFormState');
+      if (!savedData) return;
+
+      let formData = null;
+      try { formData = JSON.parse(savedData); } catch (e) { }
+      if (!formData || typeof formData !== 'object') {
+        localStorage.removeItem('configFormState');
+        return;
+      }
+      const form = document.getElementById('configForm');
+
+      // Comprobar que los perfiles guardados siguen en la tabla
+      const cambiados = [];
+      [['d1', 'Diagonal 1'], ['d2', 'Diagonal 2'], ['c', 'Cordón']].forEach(([id, nombre]) => {
+        const selTipo = form[id + '_perfil'];
+        const tipo = formData[id + '_perfil'];
+        const tipoValido = Array.from(selTipo.options).some(o => o.value === tipo);
+        if (tipoValido && perfiles[tipo].some(p => p.perfil === formData[id + '_dim'])) return;
+        if (!tipoValido) formData[id + '_perfil'] = selTipo.value;
+        formData[id + '_dim'] = perfiles[formData[id + '_perfil']][36].perfil;
+        cambiados.push(nombre + ': ' + formData[id + '_perfil'] + ' ' + formData[id + '_dim']);
+      });
+      if (cambiados.length) {
+        alert('Algún perfil guardado ya no está en la tabla. Se ha puesto en su lugar:\n\n' + cambiados.join('\n'));
+      }
+
+      // Cargar selects
+      if (formData.d1_acero) form.d1_acero.value = formData.d1_acero;
+      if (formData.d1_perfil) form.d1_perfil.value = formData.d1_perfil;
+      populateDimensiones("dimensiones_d1", perfiles[formData.d1_perfil]);
+      if (formData.d1_dim) form.d1_dim.value = formData.d1_dim;
+      if (formData.d2_acero) form.d2_acero.value = formData.d2_acero;
+      if (formData.d2_perfil) form.d2_perfil.value = formData.d2_perfil;
+      populateDimensiones("dimensiones_d2", perfiles[formData.d2_perfil]);
+      if (formData.d2_dim) form.d2_dim.value = formData.d2_dim;
+      if (formData.c_acero) form.c_acero.value = formData.c_acero;
+      if (formData.c_perfil) form.c_perfil.value = formData.c_perfil;
+      populateDimensiones("dimensiones_c", perfiles[formData.c_perfil]);
+      if (formData.c_dim) form.c_dim.value = formData.c_dim;
+      if (formData.d_solapa) form.d_solapa.value = formData.d_solapa;
+
+      // Cargar inputs de texto/número
+      if (formData.d1_q) form.d1_q.value = formData.d1_q;
+      if (formData.d2_q) form.d2_q.value = formData.d2_q;
+      if (formData.d1_ned) form.d1_ned.value = formData.d1_ned;
+      if (formData.d1_med) form.d1_med.value = formData.d1_med;
+      if (formData.d1_ved) form.d1_ved.value = formData.d1_ved;
+      if (formData.d2_ned) form.d2_ned.value = formData.d2_ned;
+      if (formData.d2_med) form.d2_med.value = formData.d2_med;
+      if (formData.d2_ved) form.d2_ved.value = formData.d2_ved;
+      if (formData.c_ned) form.c_ned.value = formData.c_ned;
+      if (formData.c_med) form.c_med.value = formData.c_med;
+      if (formData.c_ved) form.c_ved.value = formData.c_ved;
+      if (formData.coef_m5) form.coef_m5.value = formData.coef_m5;
+      if (formData.g) form.g.value = formData.g;
+
+      // Cargar radios
+      if (formData.d1_j) {
+        const radios = document.getElementsByName('d1_j');
+        radios.forEach(radio => {
+          if (radio.value == formData.d1_j) radio.checked = true;
+        });
+      }
+      if (formData.d2_j) {
+        const radios = document.getElementsByName('d2_j');
+        radios.forEach(radio => {
+          if (radio.value == formData.d2_j) radio.checked = true;
+        });
+      }
+      if (formData.c_j) {
+        const radios = document.getElementsByName('c_j');
+        radios.forEach(radio => {
+          if (radio.value == formData.c_j) radio.checked = true;
+        });
+      }
+
+      // Cargar checkbox
+      if (formData.zona_oculta !== undefined) {
+        form.zona_oculta.checked = formData.zona_oculta;
+      }
+    }
+  </script>
+
+</body>
+
+</html>
