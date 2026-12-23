@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Comprobación de nudos de celosias planas con perfiles tubulares huecos</title>
+  <title>Comprobación de nudos de celosias planas con perfiles tubulares huecos (SHS, CHS y RHS)</title>
 
   <!-- Bootstrap 5 CSS (CDN) -->
 
@@ -597,8 +597,7 @@
         .forEach(el => new bootstrap.Popover(el));
       cargarEstadoFormulario();
       const form = document.getElementById('configForm');
-      const data = new FormData(form);
-      callBackGForm(data);
+      form.dispatchEvent(new Event('input'));
     });
 
 
@@ -648,7 +647,7 @@
       formData.zona_oculta = form.zona_oculta.checked;
 
       // Guardar en localStorage
-      localStorage.setItem('configFormState', JSON.stringify(formData));
+      localStorage.setItem('configFormState_KN', JSON.stringify(formData));
     }
 
 
@@ -660,13 +659,13 @@
   <script>
     // Función para cargar el estado del formulario
     function cargarEstadoFormulario() {
-      const savedData = localStorage.getItem('configFormState');
+      const savedData = localStorage.getItem('configFormState_KN');
       if (!savedData) return;
 
       let formData = null;
       try { formData = JSON.parse(savedData); } catch (e) { }
       if (!formData || typeof formData !== 'object') {
-        localStorage.removeItem('configFormState');
+        localStorage.removeItem('configFormState_KN');
         return;
       }
       const form = document.getElementById('configForm');
