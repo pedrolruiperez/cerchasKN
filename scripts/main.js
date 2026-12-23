@@ -587,9 +587,9 @@ function callBackGForm(data) {
                   <div> Esta excentricidad no es despreciable y hay que considerar el momento generado en el nudo por la misma. </div>
                   `
       if (ee < 0) {
-         Texto_exc = Texto_exc + `<div> Para disminuirla, habria que disminuir el canto del cordón o separar mas los perfiles de arriostraniento </div>`
+         Texto_exc = Texto_exc + `<div> Para disminuirla, habria que disminuir el canto del cordón o separar mas los perfiles de arriostramiento </div>`
       } else {
-         Texto_exc = Texto_exc + `<div> Para disminuirla, habria que aumentar el canto del cordón o juntar mas los perfiles de arriostraniento. </div>`
+         Texto_exc = Texto_exc + `<div> Para disminuirla, habria que aumentar el canto del cordón o juntar mas los perfiles de arriostramiento. </div>`
       }
       return Texto_exc;
    }
