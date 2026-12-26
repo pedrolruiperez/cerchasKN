@@ -648,7 +648,7 @@
       formData.zona_oculta = form.zona_oculta.checked;
 
       // Guardar en localStorage
-      localStorage.setItem('configFormState', JSON.stringify(formData));
+      localStorage.setItem('configFormState_KN', JSON.stringify(formData));
     }
 
 
@@ -660,13 +660,13 @@
   <script>
     // Función para cargar el estado del formulario
     function cargarEstadoFormulario() {
-      const savedData = localStorage.getItem('configFormState');
+      const savedData = localStorage.getItem('configFormState_KN');
       if (!savedData) return;
 
       let formData = null;
       try { formData = JSON.parse(savedData); } catch (e) { }
       if (!formData || typeof formData !== 'object') {
-        localStorage.removeItem('configFormState');
+        localStorage.removeItem('configFormState_KN');
         return;
       }
       const form = document.getElementById('configForm');
